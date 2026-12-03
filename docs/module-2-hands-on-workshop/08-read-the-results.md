@@ -52,17 +52,17 @@ The Dashboard you just read shows **one project** and **recent weeks**. A QA man
 
 Your trainer opens **Insights** → **UiPath Templates** → **Test Manager Execution Report** and shows:
 
-✅ **The filters** – **Project**, **Date**, **Result** (Passed, Failed, None), **Execution Type** (Automated, Manual) and **Test Execution Name**. Pick several projects, or a period of a few weeks.
+✅ **The filters** – **Project**, **Date** (**Last 90 Days** by default), **Result** (**Failed**, **None**, **Passed**), **Execution Type** (**Automated**, **Autonomous**, **Manual**, **None**) and **Test Execution Name**. Pick several projects, or a period of a few weeks.
 
-✅ **A trend** – **Test Results Accumulated Daily** and **Test Results Accumulated Weekly**: passed, failed and no-result counts over time. A rising failed line is a warning before release night.
+✅ **A trend** – **Test Results Accumulated Daily** and **Test Results Accumulated Weekly**: stacked bars of **Passed Count**, **Failed Count** and **No Result Count** over time. Point at a bar to see its date and count. More red week after week is a warning before release night.
 
-✅ **Who and what ran the tests** – **Automation Rate (Executed)** (automated against manual runs), **Test Cases Executed by Robot** and **Test Cases Executed by Tester**.
+✅ **Who and what ran the tests** – **Automation Rate (Executed)** (the share of automated and manual runs), **Test Cases Executed by Robot** and **Test Cases Executed by Tester**. The last two list robot accounts and people by name, so your trainer filters on the workshop projects first.
 
-✅ **Drilling into failures** – the **Test Executions** table lists each execution with its passed and failed counts. Right-click a part of a chart → **Show all..** to see the results behind it, for example today's failed regression run.
+✅ **Finding the failures** – set **Result** to **Failed**, then read the **Test Executions** table: one row per execution, with **Date**, **Duration In Seconds**, **No Result Count**, **Passed Count** and **Failed Count**. Each tile's ⋮ menu offers **Download data** for your own analysis.
 
-<!-- VERIFY LIVE: the dashboard has not been opened on the workshop tenant. Tile names, filter names and the "Show all.." right-click are from the docs page (Test Manager Execution Report); check them, and whether today's runs already show (the docs say data refreshes about every 20 minutes). -->
+![Insights – Test Manager Execution Report: the filters and the Test Results Accumulated Daily chart](../assets/images/atb-08-insights-execution-report.png)
 
-<!-- IMG: Insights – Test Manager Execution Report dashboard, no names -->
+Insights isn't live: Test Manager sends its data on a schedule (the docs say about every 20 minutes), so a run from a few minutes ago may not show yet.
 
 The tiles are described in <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/test-manager-execution-report" target="_blank">Test Manager Execution Report</a> and <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/working-with-test-manager-dashboards" target="_blank">Working with Test Manager dashboards</a>. Teams can also build their own dashboards, for example on custom fields such as a release or a business area (<a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/building-insights-dashboards-based-on-custom-fields" target="_blank">Building Insights dashboards based on custom fields</a>).
 

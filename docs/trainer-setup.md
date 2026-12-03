@@ -294,11 +294,15 @@ A 6–8 minute demo after learners read the Dashboard. Learners don't get Insigh
 
 ✅ **Your account:** access to Insights, with a role that can view the Test Manager dashboards.
 
-✅ **Show:** **Insights** → **UiPath Templates** → **Test Manager Execution Report**; the **Project** and **Date** filters across several projects; the daily or weekly trend; right-click a failed part of a chart → **Show all..** to reach today's failed regression run. Before you project it, set the **Project** filter to the Trainer Demo project and one or two learner projects. Never show the full project list on a shared tenant. If today's runs aren't in yet, drill into your own pre-warm or earlier regression run in the Trainer Demo project – so run one Trainer Demo regression before class, to be sure a failed run is in Insights. Close with the note that **Execution Insights** (the Autopilot report) is a different thing. See <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/test-manager-execution-report" target="_blank">Test Manager Execution Report</a>.
+✅ **Show:** **Insights** → **UiPath Templates** → **Test Manager Execution Report**. First set the **Project** filter to the Trainer Demo project and one or two learner projects – never project the full list on a shared tenant. Then show the **Date** filter and the daily or weekly trend (point at a bar for its date and count), set **Result** to **Failed** and read the **Test Executions** table (**Failed Count** column). There is no click-through from a chart bar to its results: the tooltip and the table are what you have, and each tile's ⋮ menu has **Download data**. Close with the note that **Execution Insights** (the Autopilot report) is a different thing. See <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/test-manager-execution-report" target="_blank">Test Manager Execution Report</a>.
+
+!!! warning "Names and emails on the projector"
+    **Test Cases Executed by Robot** and **Test Cases Executed by Tester** list robot accounts and people by name and email. With every project selected they show other users of the tenant. Filter **Project** first, and scroll past those two tiles quickly.
 
 ✅ **No Insights on the customer tenant** (not Enterprise, or the service is off)? Show screenshots of the dashboard from a tenant that has it, or skip the demo and mention it in one sentence. The step 8 page explains what it does either way.
 
-<!-- VERIFY LIVE: the Test Manager Execution Report was listed on the workshop tenant but not opened; check tiles, filters and Show all.. live. The docs say Insights data refreshes about every 20 minutes – not measured. -->
+!!! warning "Check that the data is current"
+    On the rehearsal tenant (checked 2026-12-03), **Enable reporting with Insights** was on and the dashboard opened, but its data stopped in late October 2026: nothing newer showed, and the workshop projects created in November were missing from the **Project** filter. The day before, check that the daily chart shows yesterday's runs and that your Trainer Demo project is in the **Project** filter. If not, demo the trend with the older data that is there (filter on other, older projects only if they hold nothing sensitive) or use screenshots, and raise it with your UiPath contact.
 
 ### Run the regression set yourself
 
@@ -425,7 +429,7 @@ The **Rehearsal** column is the clock time of one scripted learner pass on a qui
 | 13:35–14:15 | 6. Studio Web demo, Studio Desktop / Studio on macOS show (3–5 min), then learners link 3 test cases | 6 | 4 min for the 3 links | Studio Web demo about 15 min, plus the Studio Desktop / Mac show 3–5 min |
 | 14:15–14:50 | 7. Build the set with chat, run on serverless, triage | 7 | 7 min (chat 1.5 min, configure 1 min, run 40 s, triage 1.5 min); optional schedule 3 min | serverless runs from several learners at once not measured |
 | 14:50–15:05 | Break | | | |
-| 15:05–15:55 | 8. Read the results; your Insights demo (6–8 min) | 8 | 6 min (3 prompts 3.5 min, Execution Insights under 1 min, PDF) | Insights demo not rehearsed – see [The Insights demo in step 8](#the-insights-demo-in-step-8) |
+| 15:05–15:55 | 8. Read the results; your Insights demo (6–8 min) | 8 | 6 min (3 prompts 3.5 min, Execution Insights under 1 min, PDF) | Insights dashboard checked live, not timed; check the data is current – see [The Insights demo in step 8](#the-insights-demo-in-step-8) |
 | 15:55–16:40 | 9. Go or no-go | 9 | Path B 1 min; governance 3 min | Path A (Delegate) about 6 min, not rehearsed here |
 | 16:40–17:00 | Wrap-up and feedback | You did it! | | |
 
@@ -484,7 +488,7 @@ Total scripted learner time in the rehearsal: about 55 minutes of hands-on work 
 
 ✅ **Learner-like account pass** (an account with only the learner group's rights): Default Folder picker shows the folder, and after **Save** and a reload the field still shows it (no "Folder does not exist." toast); the chat prompts of steps 1, 7, 8 and 9 give the expected answers; **Select Automation** lists `UiBank.BusinessTests`; the serverless run gives 2/1/0; **Generate Report → From selection** works; one **Run autonomously** of a learner-generated test case gets past its first expected result (see the warning under Pre-warm); the learner can open your completed over-65 run in the Trainer Demo project; usage pool left.
 
-✅ **Insights demo:** check that Test Manager **Settings** → **General** → **Enable reporting with Insights** is on, then open **Insights** → **UiPath Templates** → **Test Manager Execution Report** and check that it opens and shows recent runs, for example your pre-warm runs. The docs say data refreshes about every 20 minutes; how long new runs take to appear wasn't measured, so check it today. No Insights on this tenant? Prepare screenshots, or plan to skip the demo.
+✅ **Insights demo:** check that Test Manager **Settings** → **General** → **Enable reporting with Insights** is on, then open **Insights** → **UiPath Templates** → **Test Manager Execution Report** and check that it shows yesterday's runs, for example your pre-warm runs, and that the Trainer Demo project is in the **Project** filter. The docs say data refreshes about every 20 minutes, but on the rehearsal tenant it had stopped weeks earlier – see [The Insights demo in step 8](#the-insights-demo-in-step-8). No Insights, or stale data? Prepare screenshots, or plan to skip the demo.
 
 ✅ **Studio Desktop show:** Studio Desktop (Windows) installed and signed in, and the Test Automation project linked to Test Manager opens.
 
