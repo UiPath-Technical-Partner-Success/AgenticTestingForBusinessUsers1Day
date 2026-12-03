@@ -1,9 +1,11 @@
 # 8. Read the Results
 
-<p class="step-meta">Leads: <span class="persona-badge persona-badge--qa">QA</span> · Tools: <span class="tool-badge tool-badge--testmanager">Test Manager</span> <span class="tool-badge tool-badge--autopilot">Autopilot chat</span></p>
+<p class="step-meta">Leads: <span class="persona-badge persona-badge--qa">QA</span> · Tools: <span class="tool-badge tool-badge--testmanager">Test Manager</span> <span class="tool-badge tool-badge--trainer">Trainer demo</span> <span class="tool-badge tool-badge--autopilot">Autopilot chat</span></p>
 
 <div class="flow">
   <a class="flow-step" href="#read-the-dashboard">Read the Dashboard</a>
+  <span class="flow-arrow"></span>
+  <a class="flow-step" href="#watch-trends-across-projects-with-insights">Trainer: trends with Insights</a>
   <span class="flow-arrow"></span>
   <a class="flow-step" href="#check-the-requirement">Check the requirement</a>
   <span class="flow-arrow"></span>
@@ -14,7 +16,7 @@
   <a class="flow-step" href="#download-the-execution-pdf">Download the execution PDF</a>
 </div>
 
-**Why it matters for you:** a release manager doesn't read test logs. They want coverage, a trend and a short list of what broke. This step turns today's runs into that evidence, and saves the execution PDF you'll attach in step 9.
+**Why it matters for you:** a release manager doesn't read test logs. They want coverage, a trend over weeks and a short list of what broke. This step turns today's runs into that evidence, and saves the execution PDF you'll attach in step 9.
 
 You ran the over-65 test case three ways and the regression set once. Now read the results the way a QA (Quality Assurance) manager does: first the big picture, then the requirement, then the failures.
 
@@ -37,8 +39,51 @@ You ran the over-65 test case three ways and the regression set once. Now read t
 
 ![Dashboard with Results Overview for today's runs and the TOTAL COVERAGE and AUTOMATION RATE tiles](../assets/images/atb-08-dashboard.jpg)
 
-??? info "For your admin: more reporting"
-    Two things you won't see today. The **Open Defects** tile appears only when the project is connected to a defect tracker such as Jira. Trend dashboards across projects need the Insights service. See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/test-manager-dashboard-reports" target="_blank">Dashboard reports</a>.
+!!! info "No Open Defects tile?"
+    The **Open Defects** tile appears only when the project is connected to a defect tracker such as Jira. See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/test-manager-dashboard-reports" target="_blank">Dashboard reports</a>.
+
+## Watch: trends across projects with Insights
+
+<span class="tool-badge tool-badge--trainer">Trainer demo</span>
+
+You watch this part, about 6–8 minutes. You don't do it yourself today.
+
+The Dashboard you just read shows **one project** and **recent weeks**. A QA manager usually needs more: is quality getting better or worse over the last weeks, and how do all our projects compare? That is what **UiPath Insights** is for – UiPath's analytics service with ready-made and custom dashboards. When an admin turns on the link, Test Manager sends the results of **all** its projects to Insights (<a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/reporting-with-insights" target="_blank">Reporting with Insights</a>).
+
+Your trainer opens **Insights** → **UiPath Templates** → **Test Manager Execution Report** and shows:
+
+✅ **The filters** – **Project**, **Date**, **Result** (Passed, Failed, None), **Execution Type** (Automated, Manual) and **Test Execution Name**. Pick several projects, or a period of a few weeks.
+
+✅ **A trend** – **Test Results Accumulated Daily** and **Test Results Accumulated Weekly**: passed, failed and no-result counts over time. A rising failed line is a warning before release night.
+
+✅ **Who and what ran the tests** – **Automation Rate (Executed)** (automated against manual runs), **Test Cases Executed by Robot** and **Test Cases Executed by Tester**.
+
+✅ **Drilling into failures** – the **Test Executions** table lists each execution with its passed and failed counts. Right-click a part of a chart → **Show all..** to see the results behind it, for example today's failed regression run.
+
+<!-- VERIFY LIVE: the dashboard has not been opened on the workshop tenant. Tile names, filter names and the "Show all.." right-click are from the docs page (Test Manager Execution Report); check them, and whether today's runs already show (the docs say data refreshes about every 20 minutes). -->
+
+<!-- IMG: Insights – Test Manager Execution Report dashboard, no names -->
+
+The tiles are described in <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/test-manager-execution-report" target="_blank">Test Manager Execution Report</a> and <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/working-with-test-manager-dashboards" target="_blank">Working with Test Manager dashboards</a>. Teams can also build their own dashboards, for example on custom fields such as a release or a business area (<a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/building-insights-dashboards-based-on-custom-fields" target="_blank">Building Insights dashboards based on custom fields</a>).
+
+!!! note "Execution Insights is not UiPath Insights"
+    Two products, similar names. **Execution Insights** is the Autopilot report you generate below from one or more executions: *why* tests fail. **UiPath Insights** is the analytics service with dashboards: *how* results move over weeks and across projects.
+
+!!! warning "Why you watch instead of click"
+    Insights dashboards don't follow Test Manager project permissions: anyone with access to the dashboard sees the results of every project on the tenant. On a shared workshop tenant, learners therefore don't get Insights access – it's a demo.
+
+??? info "For your admin: switching it on"
+    ✅ **Licence:** a paid Enterprise plan (Automation Cloud or Test Cloud) that includes Insights – not Community (<a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/insights-licensing" target="_blank">Insights licensing</a>).
+
+    ✅ **Insights service:** an Organization Administrator enables the Insights service on the **same tenant** as Test Manager.
+
+    ✅ **Test Manager:** a Test Manager Administrator opens the Test Manager **Settings** → **General** tab and, under **Configurations**, turns on **Enable reporting with Insights**. Test Manager then uploads the data of **all** its projects on that tenant, and the Test Manager dashboards appear under **UiPath Templates** in Insights.
+
+    ![Test Manager Settings, General tab: Enable reporting with Insights turned on](../assets/images/atb-08-tm-settings-insights-toggle.png)
+
+    ✅ **Access:** decide who gets Insights access – the dashboards show every project, whatever the Test Manager project permissions say.
+
+    See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/enabling-insights" target="_blank">Enabling Insights</a>.
 
 ## Check the requirement
 
@@ -97,7 +142,7 @@ Autopilot chat can draw a chart or a table from your project in a few seconds. O
 
     No row ticked? **From last day** works too: it picks up everything you ran today. Don't use the longer periods to reach the imported history – it's too old to be included.
 
-4. You see "Report generation is in progress", and the page switches to the **Reports** tab by itself, with the status **Processing**. The report is usually ready in under a minute. No report after 2–3 minutes? Ask your trainer for the reference Insights report and carry on.
+4. You see "Report generation is in progress", and the page switches to the **Reports** tab by itself, with the status **Processing**. The report is usually ready in under a minute. No report after 2–3 minutes? Ask your trainer for the reference Execution Insights report and carry on.
 5. Open the report and read its sections: **Overview**, **Top Failing Tests**, **Common Errors**, **Error Patterns** and **Recommendations**.
 
     Under **Common Errors** you should read something like "The application for an applicant over 65 was accepted instead of rejected…".
@@ -106,7 +151,7 @@ Autopilot chat can draw a chart or a table from your project in a few seconds. O
 
 ![Execution page with the Generate Report menu open](../assets/images/atb-08-generate-report-menu.jpg)
 
-!!! info "Insights is for triage, not for the release decision"
+!!! info "Execution Insights is for triage, not for the release decision"
     The report explains failure patterns. It doesn't tell you whether to ship. Its **Recommendations** are written for developers (unit tests, logging, and so on): pass them on, but don't treat them as your verdict. See <a href="https://docs.uipath.com/autopilot/other/latest/user-guide/test-result-analysis" target="_blank">Test result analysis</a>.
 
 ## Download the execution PDF
@@ -118,7 +163,7 @@ The execution PDF is the plain, factual record of the run: no AI, just results. 
 
     Use the icon on the *execution* page. The icon on the **Execution** list exports every execution to Excel.
 
-3. Save the file (`<PREFIX>-TestResults-<date>_<time>.pdf`, with your project prefix) next to your Insights report.
+3. Save the file (`<PREFIX>-TestResults-<date>_<time>.pdf`, with your project prefix) next to your Execution Insights report.
 
 Open it and check:
 
@@ -144,7 +189,7 @@ Open it and check:
 
 ## Nice work!
 
-You read the results from three angles – Dashboard, requirement and failures – checked the AI's numbers, and saved the evidence for the decision.
+You read the results from three angles – Dashboard, requirement and failures – saw how Insights tracks trends across projects, checked the AI's numbers, and saved the evidence for the decision.
 
 ---
 

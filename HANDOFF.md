@@ -8,7 +8,7 @@ Phase 5 is done (2026-11-22): learner rights proven with a learner-only account,
 
 ## Phase 5 rehearsal results (2026-11-22)
 
-Scripted learner pass on staging Playground with the learner test account (personal Chrome profile), after removing it from Automation Developers. Full log: side-session notes folder, `phase-5-fixes-log.md` and `phase-5-timelog.txt` (outside the repo); rights evidence in `../findings/verification.md` → "Phase 5 – learner rights".
+Scripted learner pass on the staging rehearsal tenant with the learner test account (personal Chrome profile), after removing it from Automation Developers. Full log: side-session notes folder, `phase-5-fixes-log.md` and `phase-5-timelog.txt` (outside the repo); rights evidence in `../findings/verification.md` → "Phase 5 – learner rights".
 
 | Step | Rehearsal time (one learner, no reading) | Result |
 |---|---|---|
@@ -100,6 +100,11 @@ Still to capture (`grep -rn "<!-- IMG" docs`):
 
 ## Open items – status after phase 5
 
+**Phase 7 – VERIFY LIVE comments left (2026-12-03)** (`grep -rn "VERIFY LIVE" docs`):
+- Step 8: Test Manager Execution Report tiles, filters and **Show all..** are from the docs only; dashboard not opened on the tenant; whether today's runs show in time (docs: refresh about every 20 minutes). Screenshot still to capture (`<!-- IMG: Insights – … -->`).
+- Step 6: the docs (About tests) confirm **Open in Studio Desktop** is one-way for a Studio Web Tests project; only the menu label is left to check live, on a throwaway copy – never on UiBank.BusinessTests. Screenshot still to capture (`<!-- IMG: Studio Desktop … -->`).
+- Trainer Setup: Studio Desktop show not rehearsed; Test Manager linking on Studio on macOS (Preview) not documented, so the show uses Windows (menu labels **Test Manager Settings**, **Link to Test Manager**); Insights demo not rehearsed (tiles, filters, data sync time).
+
 1. **Learner minimum rights** – **proven** (Trainer Setup → Proven minimum rights). Still untested: a **group** folder assignment in the Default Folder picker (direct assignment used).
 2. **Delegate + `uip` on a real laptop** – **still unverified – to be verified on a learner laptop** (not installed on this Mac by design, to protect the trainer's own `labs` profile). Includes the Smart mode label and a new `Delegate model selector.png`.
 3. **Over-65 Run autonomously result** – **answered**: the decision step is marked Failed with the approval screenshot (Trainer Demo run on 2026-11-22). Open: TM behaviour verification fails with HttpRequestException on staging for every step with an expected result – report to UiPath; Trainer Setup has the check and the backup recipe.
@@ -127,7 +132,7 @@ Decisions taken in phase 3 (Victor: ask only for critical things):
 
 ## Rules for writers
 
-- En dashes (–) only, never em dashes. docs.uipath.com links only. Never "Test Product". No Claude Code, coding agents, Studio Desktop or Object Repository. `uip` only in the Prerequisites "Connect Delegate to Test Manager" step and in Troubleshooting.
+- En dashes (–) only, never em dashes. docs.uipath.com links only. Never "Test Product". No Claude Code, coding agents or Object Repository. "Studio Desktop" only in step 6 (`06-automate-with-studio-web.md`) and `trainer-setup.md`. Write **Execution Insights** for the Autopilot report and **Insights** / **UiPath Insights** only for the analytics service. `uip` only in the Prerequisites "Connect Delegate to Test Manager" step and in Troubleshooting.
 - No personal names and no real email addresses in text or screenshots. Use `<ORG>/<TENANT>` placeholders.
 - Keep `mkdocs build --strict` green; anchor checks are on (`validation.links.anchors: warn`).
 - `docs/assets/js/mermaid.min.js` is a third-party library and contains em dashes: exclude it from the em dash grep.
@@ -141,3 +146,4 @@ Decisions taken in phase 3 (Victor: ask only for critical things):
 | 2026-11-22 | 4 – review | Build, link, external link and grep checks; 3 reviews (38 findings, all confirmed by skeptics, all fixed); neutral Delegate model hint; mermaid init fix; rendered check at desktop and phone width. One local commit, nothing pushed. |
 | 2026-11-22 | 5 – rehearsal | Learner out of Automation Developers; minimum rights proven (SubFolders.View added via the ATB Workshop Learner folder role); steps 1–9 rehearsed and timed as a learner; all pages fixed to match; 21 screenshots; REHEARSE comments removed; agenda times; reference PDF regenerated. One local commit, nothing pushed. |
 | 2026-11-22 | 6 – publish | Gaps fixed (step 2 chat route; behaviour verification finding and Trainer Demo backup run; Viewer role; 3 more screenshots). Pushed to `main`, description set, deploy workflow green. Pages live (public), repo homepage set. |
+| 2026-12-03 | 7 – Insights + Studio Desktop | Step 8: trainer demo "Watch: trends across projects with Insights" (6–8 min, Test Manager Execution Report, Execution Insights vs Insights note, admin box, permissions warning) replaces the "more reporting" box; Execution Insights naming fixed. Step 6: "4 – Other ways to build it: Studio on Windows and Mac" show-and-tell (3–5 min). Trainer Setup: new agenda times 13:35–17:00, 4-hour tip, demo prep for both, day-before checks. Troubleshooting: Insights row. Not committed. |

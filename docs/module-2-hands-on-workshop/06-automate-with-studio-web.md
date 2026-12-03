@@ -9,6 +9,8 @@
   <span class="flow-arrow"></span>
   <a class="flow-step" href="#3-publish-it">Trainer: publish it</a>
   <span class="flow-arrow"></span>
+  <a class="flow-step" href="#4-other-ways-to-build-it-studio-on-windows-and-mac">Trainer: Studio on Windows and Mac</a>
+  <span class="flow-arrow"></span>
   <a class="flow-step" href="#link-your-test-cases-to-the-automated-tests">You: link 3 test cases</a>
   <span class="flow-arrow"></span>
   <a class="flow-step" href="#check-the-package-name-column">You: check Package Name</a>
@@ -22,7 +24,7 @@ Your trainer turns a manual test case into an automated test in Studio Web and p
 
 <span class="tool-badge tool-badge--trainer">Trainer demo</span> <span class="tool-badge tool-badge--studioweb">Studio Web</span>
 
-You watch this part, about 15 minutes. You don't need to build automations yourself: in most teams, an automation colleague does it. What matters is that you know what happens to your test case, and what the robot checks.
+You watch this part, about 20 minutes: 15 for Studio Web, 3–5 for the other Studio tools. You don't need to build automations yourself: in most teams, an automation colleague does it. What matters is that you know what happens to your test case, and what the robot checks.
 
 **Studio Web** is UiPath's browser-based design tool. A **Tests project** in Studio Web holds automated tests, each linked to a test case in Test Manager. Your trainer built four of them in the project **UiBank.BusinessTests**:
 
@@ -74,6 +76,23 @@ A test can only run on a robot after it is **published** – packaged and stored
 3. Back in Test Manager, the test case's **Automation** tab now shows **Automation Assigned**, with **Package Source: Tenant Package Feed**.
 
 The result is one package, **UiBank.BusinessTests**, that holds all four tests. Every learner in the class can link to it. See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/automating-test-cases-in-studio-web" target="_blank">Automating test cases in Studio Web</a> and <a href="https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/publishing-a-project" target="_blank">Publishing a project</a>.
+
+### 4 – Other ways to build it: Studio on Windows and Mac
+
+<span class="tool-badge tool-badge--trainer">Trainer demo</span>
+
+A short show-and-tell, 3–5 minutes. Studio Web is the tool you see today, but it isn't the only one. Automation engineers often build tests in a desktop app:
+
+- **Studio Desktop** (Windows) – the full design tool, for tests of desktop applications such as SAP, and for test suites that repeat the same test with many sets of data.
+- **Studio on macOS** (Preview) – Studio for Mac users. It needs a Mac with Apple silicon and macOS 14 Sonoma or later, and it opens only projects built to run on Windows, Mac and Linux (cross-platform projects), such as the Studio Web tests you saw (<a href="https://docs.uipath.com/studio/standalone/latest/user-guide/studio-on-macos" target="_blank">Studio on macOS</a>).
+
+A team can also move a Studio Web project into Studio Desktop with **Open in Studio Desktop**. For a Tests project this is one-way: after that it can't be synced back or opened in Studio Web again (<a href="https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/about-tests" target="_blank">About tests</a>, <a href="https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/opening-a-project-in-studio-desktop" target="_blank">Opening a project in Studio Desktop</a>).
+
+<!-- VERIFY LIVE: the docs (About tests) confirm that Open in Studio Desktop is one-way for a Studio Web Tests project. Only the menu label is left to check live, and only on a throwaway copy – never on UiBank.BusinessTests or UiBank.DemoLive. -->
+
+**What stays the same for you:** whichever tool builds the test, it is published to the same package feed. You link it the same way, with **Select Automation**, and run it from a test set (<a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/selecting-automation" target="_blank">Selecting automation</a>). Automation engineers can also link from inside Studio with **Link to Test Manager**; either way the test case points to a published package.
+
+<!-- IMG: Studio Desktop with a Test Automation project linked to Test Manager, no names -->
 
 ??? question "Think about it: which tests are worth automating?"
     Automate the checks you repeat every release and whose answer you can state exactly, like the age rules. Keep one-off and judgment checks (does the page look right?) manual, or hand them to Delegate or Run autonomously (Preview).

@@ -265,6 +265,41 @@ See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-g
 
 Demo on a test case with no automation yet, for example **Submit Short-Term Request** in the Trainer Demo project. Create a separate Tests project, for example `UiBank.DemoLive`, build or record one test and **Debug** it. Never publish `UiBank.BusinessTests` again during class – learners link version **1.0.0**, and step 7 expects it.
 
+### The Studio Desktop / Mac show in step 6
+
+A 3–5 minute show-and-tell at the end of the step 6 demo, before learners link. Prepare:
+
+✅ **Studio Desktop** (Windows) installed on your laptop and signed in to the workshop tenant. Use Windows for this show: the Studio on macOS (Preview) page doesn't mention Test Manager integration, so mention the Mac app only as "it also exists".
+
+<!-- VERIFY LIVE: Test Manager Settings / Link to Test Manager on Studio on macOS Preview – not documented on the Studio on macOS page. -->
+
+✅ A **Test Automation** project ready (the Studio Desktop project type; "Tests project" is the Studio Web name), connected to Test Manager (**Design** → **Test Manager** → **Test Manager Settings** → your Trainer Demo project as default project), with one test case linked through **Link to Test Manager**. Use a separate project, never `UiBank.BusinessTests`.
+
+!!! warning "Never use Open in Studio Desktop on the class projects"
+    Never click **Open in Studio Desktop** on `UiBank.BusinessTests` or `UiBank.DemoLive` in Studio Web. For a Studio Web Tests project the move is one-way: the project can't be synced back or opened in Studio Web again (<a href="https://docs.uipath.com/studio-web/automation-cloud/latest/user-guide/about-tests" target="_blank">About tests</a>).
+
+✅ **What to show:** the test cases in the **Project** panel and **Link to Test Manager** on one of them; the same kind of steps learners saw in Studio Web – Use Browser, Type Into, Click, Verify – in the desktop designer (mention desktop apps such as SAP as the main reason teams pick it); then, from this separate demo project, **Publish** to the tenant feed and show the same package in Test Manager's **Select Automation** list.
+
+✅ Keep it short and non-technical – no debugging, no settings. What learners must take away is that every tool publishes to the same feed, and the learner links with **Select Automation** as before. See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/linking-test-cases-in-studio-to-test-manager" target="_blank">Linking test cases in Studio to Test Manager</a> and <a href="https://docs.uipath.com/studio/standalone/latest/user-guide/studio-on-macos" target="_blank">Studio on macOS</a>.
+
+<!-- VERIFY LIVE: the Studio Desktop show has not been rehearsed; check the menu labels (Test Manager Settings, Link to Test Manager) in the Studio version you install. -->
+
+### The Insights demo in step 8
+
+A 6–8 minute demo after learners read the Dashboard. Learners don't get Insights access: its dashboards ignore Test Manager project permissions, so on a shared tenant every learner would see every project.
+
+✅ **Tenant:** a paid Enterprise plan (Automation Cloud or Test Cloud) that includes Insights – not Community (<a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/insights-licensing" target="_blank">Insights licensing</a>); the **Insights** service enabled on the same tenant as Test Manager; in Test Manager, **Settings** → **General** → **Enable reporting with Insights** turned on by a Test Manager Administrator. This uploads all Test Manager projects of the tenant. See <a href="https://docs.uipath.com/test-manager/automation-cloud/latest/user-guide/enabling-insights" target="_blank">Enabling Insights</a>.
+
+![Test Manager Settings, General tab: Enable reporting with Insights turned on](assets/images/atb-08-tm-settings-insights-toggle.png)
+
+✅ **Your account:** access to Insights, with a role that can view the Test Manager dashboards.
+
+✅ **Show:** **Insights** → **UiPath Templates** → **Test Manager Execution Report**; the **Project** and **Date** filters across several projects; the daily or weekly trend; right-click a failed part of a chart → **Show all..** to reach today's failed regression run. Before you project it, set the **Project** filter to the Trainer Demo project and one or two learner projects. Never show the full project list on a shared tenant. If today's runs aren't in yet, drill into your own pre-warm or earlier regression run in the Trainer Demo project – so run one Trainer Demo regression before class, to be sure a failed run is in Insights. Close with the note that **Execution Insights** (the Autopilot report) is a different thing. See <a href="https://docs.uipath.com/insights/automation-cloud/latest/user-guide/test-manager-execution-report" target="_blank">Test Manager Execution Report</a>.
+
+✅ **No Insights on the customer tenant** (not Enterprise, or the service is off)? Show screenshots of the dashboard from a tenant that has it, or skip the demo and mention it in one sentence. The step 8 page explains what it does either way.
+
+<!-- VERIFY LIVE: the Test Manager Execution Report was listed on the workshop tenant but not opened; check tiles, filters and Show all.. live. The docs say Insights data refreshes about every 20 minutes – not measured. -->
+
 ### Run the regression set yourself
 
 1. In the Trainer Demo project, create the test set `Release 2.4 - Loan regression` (plain hyphen) with Submit Standard Loan Request, Submit Underage Request and Submit Over-65 Request.
@@ -285,7 +320,7 @@ Keep these ready in the Trainer Demo project, so any step can fall back to them:
 
 ✅ **A reference go/no-go report** – the step 9 chat summary of your regression run, or a Delegate PDF report made from it. Unsigned, no names. It covers step 9 if a learner's chat or Delegate fails, or if UiBank fixes the defect.
 
-✅ **Offline copies** – save the Insights DOCX, the unsigned execution PDF, the reference go/no-go report and screenshots of each step on your laptop. If the tenant is down, walk through them on the projector. Decide before the day whether a second tenant, set up the same way, is your backup.
+✅ **Offline copies** – save the Execution Insights DOCX, the unsigned execution PDF, the reference go/no-go report and screenshots of each step on your laptop. If the tenant is down, walk through them on the projector. Decide before the day whether a second tenant, set up the same way, is your backup.
 
 ✅ **An Exploration charter prompt** in **Project Settings → Prompt Library**, for example "Explore only the over-65 rule of the loan application form."
 
@@ -387,17 +422,17 @@ The **Rehearsal** column is the clock time of one scripted learner pass on a qui
 | 11:25–12:20 | 4. **Start Run autonomously first**, then Execute Manually and Delegate | 4 | 7 min (robot started in 1.5 min; manual run 2 min) | Delegate about 10 min (not rehearsed here) |
 | 12:20–13:05 | Lunch – the VM pool works through the queue. Watch **Orchestrator → Jobs** | | one robot run 8 min, first one waited 4.5 min for the VM | 15 runs need about 3 VMs |
 | 13:05–13:35 | 5. Compare the runs; your Autonomous Exploration demo | 5 | 5 min reading | Exploration 11 min for a 10-min time-box |
-| 13:35–14:10 | 6. Studio Web demo, then learners link 3 test cases | 6 | 4 min for the 3 links | demo about 15 min |
-| 14:10–14:45 | 7. Build the set with chat, run on serverless, triage | 7 | 7 min (chat 1.5 min, configure 1 min, run 40 s, triage 1.5 min); optional schedule 3 min | serverless runs from several learners at once not measured |
-| 14:45–15:00 | Break | | | |
-| 15:00–15:40 | 8. Read the results | 8 | 6 min (3 prompts 3.5 min, Insights under 1 min, PDF) | |
-| 15:40–16:25 | 9. Go or no-go | 9 | Path B 1 min; governance 3 min | Path A (Delegate) about 6 min, not rehearsed here |
-| 16:25–17:00 | Wrap-up and feedback | You did it! | | |
+| 13:35–14:15 | 6. Studio Web demo, Studio Desktop / Studio on macOS show (3–5 min), then learners link 3 test cases | 6 | 4 min for the 3 links | Studio Web demo about 15 min, plus the Studio Desktop / Mac show 3–5 min |
+| 14:15–14:50 | 7. Build the set with chat, run on serverless, triage | 7 | 7 min (chat 1.5 min, configure 1 min, run 40 s, triage 1.5 min); optional schedule 3 min | serverless runs from several learners at once not measured |
+| 14:50–15:05 | Break | | | |
+| 15:05–15:55 | 8. Read the results; your Insights demo (6–8 min) | 8 | 6 min (3 prompts 3.5 min, Execution Insights under 1 min, PDF) | Insights demo not rehearsed – see [The Insights demo in step 8](#the-insights-demo-in-step-8) |
+| 15:55–16:40 | 9. Go or no-go | 9 | Path B 1 min; governance 3 min | Path A (Delegate) about 6 min, not rehearsed here |
+| 16:40–17:00 | Wrap-up and feedback | You did it! | | |
 
-Total scripted learner time in the rehearsal: about 55 minutes of hands-on work for steps 1–9, against about 5 hours of hands-on blocks in the agenda. The rest is reading, discussion, demos, the robot queue and the Delegate parts.
+Total scripted learner time in the rehearsal: about 55 minutes of hands-on work for steps 1–9, against about 5 hours 40 minutes of step blocks in the agenda (steps 1–9, without breaks and lunch). The rest is reading, discussion, the trainer demos (Studio Web, Studio Desktop / Mac, Exploration, Insights), the robot queue and the Delegate parts.
 
 !!! tip "4-hour version"
-    Steps 1, 2 and 3; step 4 with Execute Manually and Delegate only; the linking part of step 6 (learners link 3 test cases – skip the Studio Web demo); steps 7, 8 (charts and Insights) and 9. Run autonomously and Exploration are demos from the Trainer Demo project.
+    Steps 1, 2 and 3; step 4 with Execute Manually and Delegate only; the linking part of step 6 (learners link 3 test cases – skip the Studio Web demo and the Studio Desktop / Mac show; one sentence while learners link is enough: "Studio Desktop and Studio on macOS publish to the same feed, and you link them the same way"); steps 7, 8 (charts, Execution Insights, and the Insights demo cut to about 5 minutes – customers ask about it) and 9. Run autonomously and Exploration are demos from the Trainer Demo project.
 
 ## Trainer notes
 
@@ -448,6 +483,10 @@ Total scripted learner time in the rehearsal: about 55 minutes of hands-on work 
 ✅ **Pre-warm** done: 3 Run autonomously runs and 1 Exploration, timed.
 
 ✅ **Learner-like account pass** (an account with only the learner group's rights): Default Folder picker shows the folder, and after **Save** and a reload the field still shows it (no "Folder does not exist." toast); the chat prompts of steps 1, 7, 8 and 9 give the expected answers; **Select Automation** lists `UiBank.BusinessTests`; the serverless run gives 2/1/0; **Generate Report → From selection** works; one **Run autonomously** of a learner-generated test case gets past its first expected result (see the warning under Pre-warm); the learner can open your completed over-65 run in the Trainer Demo project; usage pool left.
+
+✅ **Insights demo:** check that Test Manager **Settings** → **General** → **Enable reporting with Insights** is on, then open **Insights** → **UiPath Templates** → **Test Manager Execution Report** and check that it opens and shows recent runs, for example your pre-warm runs. The docs say data refreshes about every 20 minutes; how long new runs take to appear wasn't measured, so check it today. No Insights on this tenant? Prepare screenshots, or plan to skip the demo.
+
+✅ **Studio Desktop show:** Studio Desktop (Windows) installed and signed in, and the Test Automation project linked to Test Manager opens.
 
 ✅ **Screenshots:** if labels changed since the guide was written, note them and tell learners at the start.
 
